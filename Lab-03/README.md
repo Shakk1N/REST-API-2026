@@ -13,3 +13,8 @@
 ## Зрозуміти життєвий цикл тестів у xUnit: спільні ресурси (fixtures),підготовка та очищення даних.
 
 ## Організувати тестові дані так, щоб кожен тест був незалежним від інших.
+
+```
+Test run for Api.Tests.Integration.dll (.NETCoreApp,Version=v10.0)
+Passed! - Failed: 0, Passed: 8, Skipped: 0, Total: 8, Duration: 4 s - Api.Tests.Integration.dll (net10.0)
+```
