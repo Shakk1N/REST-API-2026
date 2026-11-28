@@ -33,7 +33,7 @@ public class ExercisesControllerTests : BaseIntegrationTest, IAsyncLifetime
     {
         await Context.Exercises.AddAsync(_secondTestExercise);
         await Context.SaveChangesAsync();
-        // Context.ChangeTracker.Clear();
+        Context.ChangeTracker.Clear();
     }
 
     public async Task DisposeAsync()
