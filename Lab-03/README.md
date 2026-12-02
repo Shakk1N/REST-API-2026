@@ -15,6 +15,39 @@
 ## Організувати тестові дані так, щоб кожен тест був незалежним від інших.
 
 ```
-Test run for Api.Tests.Integration.dll (.NETCoreApp,Version=v10.0)
-Passed! - Failed: 0, Passed: 8, Skipped: 0, Total: 8, Duration: 4 s - Api.Tests.Integration.dll (net10.0)
+1.
+[xUnit.net 00:00:09.82]   Finished:    Api.Tests.Integration
+  Api.Tests.Integration test net10.0 succeeded (10.8s)
+
+Test summary: total: 8, failed: 0, succeeded: 8, skipped: 0, duration: 12.1s
+Build succeeded with 5 warning(s) in 14.7s
+
+```
+```
+2.
+[xUnit.net 00:00:09.30]   Finished:    Api.Tests.Integration
+  Api.Tests.Integration test net10.0 succeeded (10.4s)
+
+Test summary: total: 1, failed: 0, succeeded: 1, skipped: 0, duration: 12.4s
+Build succeeded with 5 warning(s) in 15.1s
+
+```
+```
+3.
+[xUnit.net 00:00:06.69]   Finished:    Api.Tests.Integration
+  Api.Tests.Integration test net10.0 failed with 1 error(s) (7.6s)
+    /home/shak1n/Documents/dev/REST-API-2026/Lab-03/tests/Api.Tests.Integration/Exercises/ExercisesControllerTests.cs(137): error TESTERROR: 
+      Api.Tests.Integration.Exercises.ExercisesControllerTests.ShouldUpdateExercise (95ms): Error Message: Expected dbExercise!.Name to be a match with the expectation, but it differs at index 0:
+         ↓ (actual)
+        "Second test exercise"
+        "Third test exercise"
+         ↑ (expected)
+      Stack Trace:
+         at FluentAssertions.Primitives.StringAssertions`1.Be(String expected, String because, Object[] becauseArgs)
+         at Api.Tests.Integration.Exercises.ExercisesControllerTests.ShouldUpdateExercise() in /home/shak1n/Documents/dev/REST-API-2026/Lab-03/tests/Api.Tests.Integration/Exercises/ExercisesControllerTests.cs:line 137
+      --- End of stack trace from previous location ---
+
+Test summary: total: 8, failed: 1, succeeded: 7, skipped: 0, duration: 9.3s
+Build failed with 1 error(s) and 5 warning(s) in 16.0s
+
 ```
