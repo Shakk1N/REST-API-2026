@@ -1,59 +1,65 @@
-﻿namespace Domain.Exercises;
+namespace Domain.Exercises;
 
 public class Exercise
 {
     public ExerciseId Id { get; }
-    public string Name { get; private set; }
-    public decimal CaloriesPerHour { get; private set; }
-    public bool RequiresEquipment { get; private set; }
-    public MuscleGroup MuscleGroup { get; private set; }
+    public string Title { get; private set; }
+    public string Description { get; private set; }
     public DateTime CreatedAt { get; }
+    public DateTime? UpdatedAt { get; private set; }
+    public ExerciseAttributes Attributes { get; private set; }
+
+    public ICollection<ExerciseMuscleGroup>? MuscleGroups { get; private set; } = [];
+    public ICollection<ExerciseImage>? Images { get; private set; } = [];
+
+    private Exercise()
+    {
+        Id = ExerciseId.Empty();
+        Title = string.Empty;
+        Description = string.Empty;
+        Attributes = ExerciseAttributes.Empty();
+    }
 
     private Exercise(
         ExerciseId id,
-        string name,
-        decimal caloriesPerHour,
-        bool requiresEquipment,
-        MuscleGroup muscleGroup,
-        DateTime createdAt
+        string title,
+        string description,
+        DateTime createdAt,
+        ExerciseAttributes attributes
     )
     {
         Id = id;
-        Name = name;
-        CaloriesPerHour = caloriesPerHour;
-        RequiresEquipment = requiresEquipment;
-        MuscleGroup = muscleGroup;
+        Title = title;
+        Description = description;
         CreatedAt = createdAt;
+        Attributes = attributes;
     }
 
     public static Exercise New(
         ExerciseId id,
-        string name,
-        decimal caloriesPerHour,
-        bool requiresEquipment,
-        MuscleGroup muscleGroup
+        string title,
+        string description,
+        ExerciseAttributes? attributes = null
     )
     {
         return new Exercise(
             id,
-            name,
-            caloriesPerHour,
-            requiresEquipment,
-            muscleGroup,
-            DateTime.UtcNow
+            title,
+            description,
+            DateTime.UtcNow,
+            attributes ?? ExerciseAttributes.Empty()
         );
     }
 
     public void UpdateDetails(
-        string name,
-        decimal caloriesPerHour,
-        bool requiresEquipment,
-        MuscleGroup muscleGroup
+        string title,
+        string description,
+        ExerciseAttributes? attributes
     )
     {
-        Name = name;
-        CaloriesPerHour = caloriesPerHour;
-        RequiresEquipment = requiresEquipment;
-        MuscleGroup = muscleGroup;
+        Title = title;
+        Description = description;
+        Attributes = attributes ?? ExerciseAttributes.Empty();
+        UpdatedAt = DateTime.UtcNow;
     }
 }
