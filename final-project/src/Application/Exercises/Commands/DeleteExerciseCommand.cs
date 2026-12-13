@@ -20,11 +20,13 @@ public class DeleteExerciseCommandHandler(IExerciseRepository exerciseRepository
     )
     {
         var exerciseId = new ExerciseId(request.ExerciseId);
-        var exercise = await exerciseRepository.GetById(exerciseId, cancellationToken);
+        var existing = await exerciseRepository.GetByIdAsync(exerciseId, cancellationToken);
 
-        return await exercise.MatchAsync(
-            e => DeleteEntity(e, cancellationToken),
-            () => new ExerciseNotFoundException(exerciseId)
+        return await existing.MatchAsync(
+            exercise => DeleteEntity(exercise, cancellationToken),
+            () => Task.FromResult<Either<ExerciseException, Exercise>>(
+                new ExerciseNotFoundException(exerciseId)
+            )
         );
     }
 
@@ -35,13 +37,11 @@ public class DeleteExerciseCommandHandler(IExerciseRepository exerciseRepository
     {
         try
         {
-            await exerciseRepository.Delete(exercise, cancellationToken);
-
-            return exercise;
+            return await exerciseRepository.DeleteAsync(exercise, cancellationToken);
         }
-        catch (Exception exception)
+        catch (Exception ex)
         {
-            return new ExerciseUnhandledException(exercise.Id, exception);
+            return new UnhandledExerciseException(exercise.Id, ex);
         }
     }
 }

@@ -6,8 +6,10 @@ public class UpdateExerciseCommandValidator : AbstractValidator<UpdateExerciseCo
 {
     public UpdateExerciseCommandValidator()
     {
-        RuleFor(x => x.Name).NotEmpty().MinimumLength(3).MaximumLength(255);
-        RuleFor(x => x.CaloriesPerHour).InclusiveBetween(1m, 5000m);
-        RuleFor(x => x.MuscleGroup).IsInEnum();
+        RuleFor(x => x.ExerciseId).NotEmpty();
+        RuleFor(x => x.Title).NotEmpty().MinimumLength(3).MaximumLength(255);
+        RuleFor(x => x.Description).NotEmpty().MinimumLength(3).MaximumLength(500);
+        RuleFor(x => x.MuscleGroupIds).NotEmpty();
+        RuleForEach(x => x.MuscleGroupIds).NotEmpty();
     }
 }
