@@ -5,6 +5,6 @@ namespace Application.Common.Interfaces.Queries;
 
 public interface IExerciseQueries
 {
-    Task<IReadOnlyList<Exercise>> GetAll(CancellationToken cancellationToken);
-    Task<Option<Exercise>> GetById(ExerciseId id, CancellationToken cancellationToken);
+    Task<IReadOnlyList<Exercise>> GetAllAsync(CancellationToken cancellationToken);
+    Task<Option<Exercise>> GetByIdAsync(ExerciseId id, CancellationToken cancellationToken);
 }

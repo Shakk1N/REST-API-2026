@@ -5,9 +5,10 @@ namespace Application.Common.Interfaces.Repositories;
 
 public interface IExerciseRepository
 {
-    Task<Option<Exercise>> GetById(ExerciseId id, CancellationToken cancellationToken);
-    Task<Option<Exercise>> GetByName(string name, CancellationToken cancellationToken);
-    Task<Exercise> Add(Exercise exercise, CancellationToken cancellationToken);
-    Task<Exercise> Update(Exercise exercise, CancellationToken cancellationToken);
-    Task Delete(Exercise exercise, CancellationToken cancellationToken);
+    Task<Exercise> AddAsync(Exercise exercise, CancellationToken cancellationToken);
+    Task<Exercise> UpdateAsync(Exercise exercise, CancellationToken cancellationToken);
+    Task<Exercise> DeleteAsync(Exercise exercise, CancellationToken cancellationToken);
+    Task<Option<Exercise>> GetByIdAsync(ExerciseId id, CancellationToken cancellationToken);
+    Task<Option<Exercise>> GetByTitleAsync(string title, CancellationToken cancellationToken);
+    Task<IApplicationDbTransaction> BeginTransactionAsync(CancellationToken cancellationToken);
 }
